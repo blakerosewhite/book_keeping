@@ -1,0 +1,17 @@
+services:
+   db:
+     image: postgres:latest
+     container_name: bk_db
+     networks:
+       - my-network
+     ports:
+       - "6432:5432"
+     environment:
+       POSTGRES_USER: postgres
+       POSTGRES_PASSWORD: admin
+       POSTGRES_DB: book_keeping
+       TZ: Asia/Manila
+#CTRL P and Q for screen only works in git bash
+networks:
+  my-network:
+    external: true

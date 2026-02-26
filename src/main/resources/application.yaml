@@ -1,0 +1,37 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: bookKeeping
+  jpa:
+    properties:
+      hibernate:
+        ddl-auto: none
+        id:
+          db_structure_naming_strategy: legacy # for displaying sql queries
+        jdbc:
+          time_zone: UTC
+  datasource:
+    #url: jdbc:postgresql://book_keeping_postgres:6432/book_keeping?useLegacyDatetimeCode=false&serverTimezone=Asia/Tokyo
+    url: jdbc:postgresql://db:5432/book_keeping?useLegacyDatetimeCode=false&serverTimezone=Asia/Tokyo
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+    generate-ddl: none
+    ddl-auto: none
+    database: postgresql
+    #  showsql: TRUE
+    hikari:
+      initialization-fail-timeout: -1
+      connection-timeout: 30000
+      validation-timeout: 2000
+      maximum-pool-size: 10
+      minimum-idle: 0
+
+  jackson:
+    time-zone: Asia/Manila
+    deserialization:
+      accept-float-as-int: false
+  liquibase:
+      change-log: classpath:/db/changelog/db.changelog-master.yml
+      enabled: true

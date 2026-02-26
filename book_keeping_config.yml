@@ -1,0 +1,11 @@
+services:
+  app:
+    image: book_keeping_app
+    container_name: bk_container
+    networks:
+      - my-network
+    ports:
+      - "8000:8082"
+networks:
+  my-network:
+    external: true
